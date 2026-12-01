@@ -70,6 +70,13 @@ register_menu_permission(
 
 register_menu_permission(
 	$conn,
+	'klinik_pemberi_kerja_manage',
+	'Manage Klinik Pemberi Kerja (KPK)',
+	'Layanan'
+);
+
+register_menu_permission(
+	$conn,
 	'kemitraan_monitoring_manage',
 	'Manage Dashboard Monitoring & Evaluasi Kemitraan Menu',
 	'Layanan'
