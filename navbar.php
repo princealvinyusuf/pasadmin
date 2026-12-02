@@ -359,7 +359,7 @@
                         <?php if ($canWalkinSurvey): ?><li><a class="dropdown-item" href="<?php echo $rootPrefix; ?>walkin_survey_statistics">Walk-in Survey Statistik</a></li><?php endif; ?>
                         <?php if ($canWalkinSurvey): ?><li><a class="dropdown-item" href="<?php echo $rootPrefix; ?>walkin_survey_access_settings">Walk-in Survey Access</a></li><?php endif; ?>
                         <?php if ($canCompanyEvaluationSurvey): ?><li><a class="dropdown-item" href="<?php echo $rootPrefix; ?>company_evaluation_surveys"><i class="bi bi-building-check me-1"></i>Survei Evaluasi Perusahaan</a></li><?php endif; ?>
-                        <?php if ($canKlinikPemberiKerja): ?><li><a class="dropdown-item" href="<?php echo $rootPrefix; ?>klinik_pemberi_kerja"><i class="bi bi-buildings me-1"></i>Klinik Pemberi Kerja (KPK)</a></li><?php endif; ?>
+                        <?php if ($canKlinikPemberiKerja): ?><li><a class="dropdown-item" href="<?php echo $rootPrefix; ?>klinik_pemberi_kerja"><i class="bi bi-buildings me-1"></i>Karirhub HR Clinic</a></li><?php endif; ?>
                         <?php if ($canLaporLoker): ?><li><a class="dropdown-item" href="<?php echo $rootPrefix; ?>lapor_loker_reports"><i class="bi bi-flag me-1"></i>Lapor Loker Reports</a></li><?php endif; ?>
                         <?php if ($canGrabEmail): ?><li><a class="dropdown-item" href="<?php echo $rootPrefix; ?>grab_email"><i class="bi bi-envelope-paper me-1"></i>Grab Email</a></li><?php endif; ?>
                         <?php if ($canMitraSubmission || $canManageSettings): ?><li><a class="dropdown-item" href="<?php echo $rootPrefix; ?>walkin_form_access_settings">Walk-in Form Access</a></li><?php endif; ?>

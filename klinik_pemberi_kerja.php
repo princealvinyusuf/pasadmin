@@ -117,7 +117,7 @@ if ($hasTable && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             $stmt = $conn->prepare('DELETE FROM klinik_pemberi_kerja_submissions WHERE id = ?');
             $stmt->bind_param('i', $id);
             $stmt->execute();
-            $_SESSION['success'] = $stmt->affected_rows > 0 ? 'Data KPK berhasil dihapus.' : 'Data tidak ditemukan.';
+            $_SESSION['success'] = $stmt->affected_rows > 0 ? 'Data Karirhub HR Clinic berhasil dihapus.' : 'Data tidak ditemukan.';
             $stmt->close();
         } elseif ($action === 'update' && $id > 0) {
             $companyName = trim((string) ($_POST['company_name'] ?? ''));
@@ -134,7 +134,7 @@ if ($hasTable && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                 $stmt = $conn->prepare('UPDATE klinik_pemberi_kerja_submissions SET company_name=?, company_sector_code=?, company_sector_name=?, company_location=?, company_pic=?, pic_whatsapp=?, company_challenges=?, updated_at=NOW() WHERE id=?');
                 $stmt->bind_param('sssssssi', $companyName, $sectorCode, $sectorName, $location, $pic, $whatsapp, $challenges, $id);
                 $stmt->execute();
-                $_SESSION['success'] = 'Data KPK berhasil diperbarui.';
+                $_SESSION['success'] = 'Data Karirhub HR Clinic berhasil diperbarui.';
                 $stmt->close();
             }
         }
@@ -211,7 +211,7 @@ $exportUrl = 'klinik_pemberi_kerja?' . http_build_query(array_merge($filterQuery
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Klinik Pemberi Kerja | Admin</title>
+    <title>Karirhub HR Clinic | Admin</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
@@ -220,7 +220,7 @@ $exportUrl = 'klinik_pemberi_kerja?' . http_build_query(array_merge($filterQuery
 <main class="container-fluid px-3 px-xl-5 py-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <div>
-            <h1 class="h3 mb-1">Klinik Pemberi Kerja (KPK)</h1>
+            <h1 class="h3 mb-1">Karirhub HR Clinic</h1>
             <div class="text-muted">Pendampingan Pemberi Kerja dalam Penggunaan KarirHub<?php echo $activeDb ? ' • Database: ' . kpk_h($activeDb) : ''; ?></div>
         </div>
         <?php if ($hasTable): ?>
@@ -291,7 +291,7 @@ $exportUrl = 'klinik_pemberi_kerja?' . http_build_query(array_merge($filterQuery
                     </thead>
                     <tbody>
                     <?php if (empty($rows)): ?>
-                        <tr><td colspan="7" class="text-center text-muted py-4">Belum ada data KPK.</td></tr>
+                        <tr><td colspan="7" class="text-center text-muted py-4">Belum ada data Karirhub HR Clinic.</td></tr>
                     <?php else: foreach ($rows as $row): ?>
                         <tr>
                             <td class="text-nowrap"><?php echo kpk_h($row['created_at']); ?></td>
@@ -311,7 +311,7 @@ $exportUrl = 'klinik_pemberi_kerja?' . http_build_query(array_merge($filterQuery
                                         data-whatsapp="<?php echo kpk_h($row['pic_whatsapp']); ?>"
                                         data-challenges="<?php echo kpk_h($row['company_challenges']); ?>"
                                         title="Edit"><i class="bi bi-pencil-square"></i></button>
-                                    <form method="post" onsubmit="return confirm('Hapus data KPK ini?');">
+                                    <form method="post" onsubmit="return confirm('Hapus data Karirhub HR Clinic ini?');">
                                         <input type="hidden" name="csrf_token" value="<?php echo kpk_h($_SESSION['kpk_admin_csrf']); ?>">
                                         <input type="hidden" name="action" value="delete">
                                         <input type="hidden" name="id" value="<?php echo (int) $row['id']; ?>">
@@ -341,7 +341,7 @@ $exportUrl = 'klinik_pemberi_kerja?' . http_build_query(array_merge($filterQuery
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
             <form method="post">
-                <div class="modal-header"><h5 class="modal-title">Edit Data KPK</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-header"><h5 class="modal-title">Edit Data Karirhub HR Clinic</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
                 <div class="modal-body">
                     <input type="hidden" name="csrf_token" value="<?php echo kpk_h($_SESSION['kpk_admin_csrf']); ?>">
                     <input type="hidden" name="action" value="update">

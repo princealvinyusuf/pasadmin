@@ -71,7 +71,7 @@ register_menu_permission(
 register_menu_permission(
 	$conn,
 	'klinik_pemberi_kerja_manage',
-	'Manage Klinik Pemberi Kerja (KPK)',
+	'Manage Karirhub HR Clinic',
 	'Layanan'
 );
 
