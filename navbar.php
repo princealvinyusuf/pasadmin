@@ -105,6 +105,7 @@
     $canPaskerConnectApiManage = current_user_can('pasker_connect_api_manage') || $canManageSettings;
     $canMaintenanceMessage = current_user_can('settings_maintenance_message_manage');
     $canHomePopup = current_user_can('settings_home_popup_manage');
+    $canResetDemoAccKarirhub = current_user_can('reset_demo_acc_karirhub_manage');
     $canAsmenDashboard = current_user_can('asmen_view_dashboard');
     $canAsmenAssets = current_user_can('asmen_manage_assets');
     $canAsmenServices = current_user_can('asmen_view_services');
@@ -117,7 +118,7 @@
     $hasBlk = ($canDashBlk || $canManageSettings);
     
     $hasApiKeys = ($canManageSettings || $canApiKeys || $canPaskerConnectApiManage);
-    $hasSettings = ($canManageSettings || $canChart || $canContribution || $canInformation || $canNews || $canServices || $canStatistics || $canTestimonials || $canTopList || $canTopicData || $canAgenda || $canJobFair || $canVirtualKarir || $canMitraKerja || $canIntegrasiKarirhubMitraSettings || $canIntegrasiKarirhubPemdaSettings || $canAccessControl || $canBroadcast || $canEmailNotification || $canIframe || $canAuditTrails || $canMaintenanceMessage || $canHomePopup || $canUpdatePackage || $hasApiKeys);
+    $hasSettings = ($canManageSettings || $canChart || $canContribution || $canInformation || $canNews || $canServices || $canStatistics || $canTestimonials || $canTopList || $canTopicData || $canAgenda || $canJobFair || $canVirtualKarir || $canMitraKerja || $canIntegrasiKarirhubMitraSettings || $canIntegrasiKarirhubPemdaSettings || $canAccessControl || $canBroadcast || $canEmailNotification || $canIframe || $canAuditTrails || $canMaintenanceMessage || $canHomePopup || $canResetDemoAccKarirhub || $canUpdatePackage || $hasApiKeys);
     $canCareerBoostDay = current_user_can('career_boost_day_manage') || $canManageSettings;
     $canCareerBoostDayPic = current_user_can('career_boost_day_pic_manage') || $canManageSettings;
     $canCareerBoostDayBooked = current_user_can('career_boost_day_booked_view') || $canManageSettings;
@@ -316,6 +317,7 @@
                         <?php if ($canManageSettings || $canIframe): ?><li><a class="dropdown-item" href="<?php echo $rootUrl; ?>iframe/karirhub_iframe3">Karirhub iFrame 3</a></li><?php endif; ?>
                         <?php if ($canManageSettings || $canMaintenanceMessage): ?><li><a class="dropdown-item" href="<?php echo $rootUrl; ?>maintenance_message_settings">Maintenance Message Settings</a></li><?php endif; ?>
                         <?php if ($canManageSettings || $canHomePopup): ?><li><a class="dropdown-item" href="<?php echo $rootUrl; ?>home_popup_settings">Home Popup Settings</a></li><?php endif; ?>
+                        <?php if ($canResetDemoAccKarirhub): ?><li><a class="dropdown-item" href="<?php echo $rootUrl; ?>reset_demo_acc_karirhub">Reset Demo Acc Karirhub</a></li><?php endif; ?>
                         <?php if ($hasApiKeys): ?>
                         <li><hr class="dropdown-divider"></li>
                         <li><h6 class="dropdown-header">API Key</h6></li>

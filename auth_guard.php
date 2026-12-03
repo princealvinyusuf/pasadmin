@@ -44,6 +44,19 @@ function resolve_audit_path(): string {
     return '/';
 }
 
+function redact_audit_post_data(array $data): array {
+    $redacted = [];
+    foreach ($data as $key => $value) {
+        $keyName = strtolower((string)$key);
+        if (preg_match('/(?:password|pass|secret|token)/', $keyName) === 1) {
+            $redacted[$key] = '***';
+            continue;
+        }
+        $redacted[$key] = is_array($value) ? redact_audit_post_data($value) : $value;
+    }
+    return $redacted;
+}
+
 // Basic audit trail: log each authenticated page hit into job_admin_prod.audits
 try {
     $auditConn = new mysqli('localhost','root','', 'job_admin_prod');
@@ -72,11 +85,9 @@ try {
     // Only capture small POST bodies to avoid bloat; redact passwords
     $post = '';
     if (!empty($_POST)) {
-        $san = $_POST;
-        if (isset($san['password'])) { $san['password'] = '***'; }
-        if (isset($san['pass'])) { $san['pass'] = '***'; }
+        $san = redact_audit_post_data($_POST);
         $json = json_encode($san, JSON_UNESCAPED_UNICODE);
-        $post = substr($json, 0, 4000);
+        $post = is_string($json) ? substr($json, 0, 4000) : '';
     }
     $stmt = $auditConn->prepare('INSERT INTO audits (user_id, username, ip_address, user_agent, method, path, query_string, post_data) VALUES (?,?,?,?,?,?,?,?)');
     if ($stmt) {
